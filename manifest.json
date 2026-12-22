@@ -1,0 +1,10 @@
+{
+  "id": "inline-reminders",
+  "name": "Inline Reminders",
+  "version": "0.1.1",
+  "minAppVersion": "1.5.0",
+  "description": "Type /reminder on any Markdown line to schedule a local reminder.",
+  "author": "Tanish Vijay",
+  "authorUrl": "https://tanish.digital",
+  "isDesktopOnly": false
+}

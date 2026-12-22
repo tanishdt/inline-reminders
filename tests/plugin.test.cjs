@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const m={exports:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../main.js'),'utf8'),{module:m,require:n=>{assert.equal(n,'obsidian');return new Proxy({},{get:()=>class{}});},Date,Number,Object,Math,Set,Map,Array,String,Error,RegExp});const h=m.exports.helpers;
+test('ignore quoted and completed markers',()=>{const marker=h.marker('2026-12-24T00:00:00Z');assert.equal(h.scan(['normal '+marker,'- [x] finished '+marker,'```','inside '+marker,'```','- [ ] active '+marker].join('\n')).length,2);});
+test('date validation',()=>{assert.equal(h.dateInput('2026-02-30T10:00'),null);assert.equal(h.dateInput('2026-12-23T21:00'),'2026-12-23T15:30:00.000Z');});
