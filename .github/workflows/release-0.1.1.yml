@@ -1,0 +1,25 @@
+name: Publish Inline Reminders 0.1.1
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-0.1.1.yml'
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release source and test
+        run: |
+          test "$(node -p 'require("./manifest.json").version')" = "0.1.1"
+          echo "731e3316f3b93ca22cb67dba6d1a4ef2d00d6f1b1ee0d5aa3add1b4316ee10ba  main.js" | sha256sum -c
+          echo "67aa66b9668af65f556847d3a2a0e84ce2f946067e749be90ad9842d811960be  manifest.json" | sha256sum -c
+          node --check main.js
+          TZ=Asia/Kolkata node --test tests/plugin.test.cjs
+      - name: Publish release with installable plugin assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create 0.1.1 main.js manifest.json --target "$GITHUB_SHA" --title "Inline Reminders 0.1.1" --notes "First installable release of Inline Reminders: type /reminder, choose a date and time, and review or complete reminders through the command palette. Reminders are stored in Markdown comments and processed locally while Obsidian is open. Install via BRAT or place main.js and manifest.json in the inline-reminders plugin folder. The repository tests passed; native Obsidian runtime testing remains pending."
